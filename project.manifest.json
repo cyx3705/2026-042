@@ -47,13 +47,14 @@
     "package": null,
     "extractSurface": "uv run --project b-Code-Surface surface-extract",
     "listenSurface": "uv run --project b-Code-Surface surface-listen",
-    "observeSurface": "uv run --project b-Code-Surface surface-observe"
+    "observeSurface": "uv run --project b-Code-Surface surface-observe",
+    "ringSurface": "uv run --project b-Code-Surface surface-ring --delay 0"
   },
   "components": [
     {
       "id": "surface",
       "path": "b-Code-Surface",
-      "purpose": "extractSurface 从运行中的 Solid Edge 只读导出扁平指令表（环境 × 命令 Id、标题、提示、说明、分类）到 data/commands.json；listenSurface 只订阅命令、环境、文档和选择事件，真实建模时写 data/events-*.jsonl；observeSurface 把日志整理成实际用到的命令及“选中什么 → 执行什么”，导出表缺的隐式命令在 surface/observe.py 补录"
+      "purpose": "extractSurface 从运行中的 Solid Edge 只读导出扁平指令表（环境 × 命令 Id、标题、提示、说明、分类）到 data/commands.json；listenSurface 只订阅命令、环境、文档和选择事件，真实建模时写 data/events-*.jsonl；observeSurface 把日志整理成实际用到的命令及“选中什么 → 执行什么”，导出表缺的隐式命令在 surface/observe.py 补录；ringSurface 在右键圆环弹出时于其外侧显示 5 个随选择变化的指令候选（规则先验 + 监听日志计数），拖到候选上松开即 StartCommand，--delay 顺带改圆环弹出延迟，每次弹出写 data/ring-*.jsonl"
     }
   ],
   "externalDependencies": [

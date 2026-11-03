@@ -9,6 +9,7 @@ dependencies = ["pywin32>=306"]
 surface-extract = "surface.extract:main"
 surface-listen = "surface.listen:main"
 surface-observe = "surface.observe:main"
+surface-ring = "surface.ring:main"
 
 [build-system]
 requires = ["hatchling"]

@@ -1,2 +1,3 @@
 ﻿# 操作日志是个人使用记录，留在本机，不入库
 events-*.jsonl
+ring-*.jsonl
