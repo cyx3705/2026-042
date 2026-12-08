@@ -5,9 +5,13 @@
 ## 启动读取顺序
 
 1. 读取根目录 `project.manifest.json`，确认项目身份、状态、活动目录和可用命令。
-2. 读取根目录 `README.md` 和 `b-Office/现行约定.md`（本仓唯一的长期文档）。
-3. 跨项目查模块指令走 `diana.docs.catalog` → `diana.docs.read domain=<域>`。
-4. 只进入 manifest 声明的活动目录。发现未登记目录时，先确认其级别、所有者和用途。
+2. 按需读取根目录 `README.md` 和 `b-Office/现行约定.md`（仅限本仓）。
+3. 只进入 manifest 声明的活动目录；不默认扫描或加载其他模块仓库与跨模块说明书。发现未登记目录时，先确认其级别、所有者和用途。
+
+## 按需查指令（非启动步骤）
+
+- 普通使用工具走已暴露的 MCP 工具或 `diana.relay.*`，不读模块 `b-Office/` 或 `diana.docs.*`。
+- 确需核对其他模块特定指令契约时，再按点名调 `diana.docs.read command=<完整指令1,指令2>`（最多 8 条；不支持按域目录或 `domain=` 全域展开），或用宿主 `vulcan.command.list` 列目录；禁止在启动阶段拉取无关模块说明或打开邻接仓 worktree。
 
 ## 真值与冲突处理
 
